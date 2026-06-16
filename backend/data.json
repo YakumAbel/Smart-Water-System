@@ -1,0 +1,1167 @@
+[
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-06-04T14:01:09.788Z",
+    "user": 1,
+    "content_type": 6,
+    "object_id": "7",
+    "object_repr": "admin",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-06-04T14:03:22.339Z",
+    "user": 1,
+    "content_type": 6,
+    "object_id": "7",
+    "object_repr": "admin",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Email address\", \"Staff status\", \"Superuser status\", \"User permissions\", \"Role\", \"Phone number\", \"Is phone verified\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-06-09T11:08:58.011Z",
+    "user": 1,
+    "content_type": 6,
+    "object_id": "4",
+    "object_repr": "reader1",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"User permissions\"]}}]"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "5u57yk5y2fqryuj7kzz4hst5pcfrrqw2",
+  "fields": {
+    "session_data": ".eJxVjDEOgzAMAP_iuYoIGBIYu_cNkRPbDW1FJAJT1b9XSAztene6NwTatxz2KmuYGSawcPllkdJTlkPwg5Z7Maks2zpHcyTmtNXcCsvrerZ_g0w1wwQe0TM2Yp1QEs_Ut46cKrbCQ2Ivlr3EES1j1F5QlMYmknai2hEO8PkCDrA5kA:1wUlok:ZBQpcEaT2NFRAUyN5uE6sI4843q0c4X6q2Um6k6akdk",
+    "expire_date": "2026-06-17T13:39:34.486Z"
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$hmy1HTikRQ8tX7FYbq9umV$IqcWBg1ozPMnjnarVkFcYm4PlWv0ja18mySzcIDODWU=",
+    "last_login": "2026-06-03T13:39:34.481Z",
+    "is_superuser": true,
+    "username": "abeltapah",
+    "first_name": "",
+    "last_name": "",
+    "email": "tapahyakum@yahoo.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-06-02T10:37:38.047Z",
+    "role": "TENANT",
+    "phone_number": null,
+    "is_phone_verified": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$5l1MTlpHO7SOWEw2Tptct1$0wZRAJ67NGzSczaLyA/Avrmb27A0fVtEtTgudlbAr8c=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "landlord1",
+    "first_name": "John",
+    "last_name": "Landlord",
+    "email": "landlord@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-02T13:25:53.137Z",
+    "role": "LANDLORD",
+    "phone_number": "+233240000000",
+    "is_phone_verified": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$yFLjs3k60v10Wu7uMmRjxm$mIokvbOzKt6Po/u8mDxQnHF0D4xg8axXMjKq89zezUM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "tenant1",
+    "first_name": "Mary",
+    "last_name": "Tenant",
+    "email": "tenant@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-02T13:34:05.675Z",
+    "role": "TENANT",
+    "phone_number": "+233250000000",
+    "is_phone_verified": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$9T8aLdkUxZTYDkvKmxCc3X$Dhp9yjJdt1vKsMHjf7C8Iil9BKJToMYHCtTn43IaX+0=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "reader1",
+    "first_name": "Peter",
+    "last_name": "Reader",
+    "email": "reader@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-02T14:39:53Z",
+    "role": "METER_READER",
+    "phone_number": "+233260000000",
+    "is_phone_verified": false,
+    "groups": [],
+    "user_permissions": [
+      68
+    ]
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wYXeSYXMNfb8hSXHuPZwTe$M3SB34Nr0BIzzqXFC4HO9Z3U5YSedmrfY8kYeyMHuj8=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "tenant2",
+    "first_name": "Second",
+    "last_name": "Tenant",
+    "email": "tenant2@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-03T12:31:16.324Z",
+    "role": "TENANT",
+    "phone_number": "+233270000000",
+    "is_phone_verified": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$r5KCzvrBks1EVYq6ylvoa1$UPNREu+ENMxZUqhFLuVV8pyb3qGfbDuh0OvdgwFl2zM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "landlord111",
+    "first_name": "string",
+    "last_name": "string",
+    "email": "user@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-03T17:15:57.976Z",
+    "role": "LANDLORD",
+    "phone_number": "string",
+    "is_phone_verified": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$snpYC3oYxfdKxwpaYHtsdP$fmOXSuis0wNtnrjjLASkKpoR0CezYoFCnfXVYRPKOxQ=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "Abel",
+    "last_name": "Tapah",
+    "email": "info@talindigital.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-06-04T14:01:08Z",
+    "role": "ADMIN",
+    "phone_number": "655278552",
+    "is_phone_verified": true,
+    "groups": [],
+    "user_permissions": [
+      21,
+      22,
+      23,
+      24,
+      1,
+      2,
+      3,
+      4,
+      121,
+      122,
+      123,
+      124,
+      9,
+      10,
+      11,
+      12,
+      5,
+      6,
+      7,
+      8,
+      85,
+      86,
+      87,
+      88,
+      29,
+      30,
+      31,
+      32,
+      77,
+      78,
+      79,
+      80,
+      101,
+      102,
+      103,
+      104,
+      33,
+      34,
+      35,
+      36,
+      97,
+      98,
+      99,
+      100,
+      93,
+      94,
+      95,
+      96,
+      13,
+      14,
+      15,
+      16,
+      145,
+      146,
+      147,
+      148,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      25,
+      26,
+      27,
+      28,
+      73,
+      74,
+      75,
+      76,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      81,
+      82,
+      83,
+      84,
+      109,
+      110,
+      111,
+      112,
+      117,
+      118,
+      119,
+      120,
+      113,
+      114,
+      115,
+      116,
+      89,
+      90,
+      91,
+      92,
+      105,
+      106,
+      107,
+      108,
+      53,
+      54,
+      55,
+      56,
+      49,
+      50,
+      51,
+      52,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      17,
+      18,
+      19,
+      20,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ]
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$MJQe7CibbFDc6v713yybEm$4u0C6Df67zeDzpT2BHdvJbE1KaEKYr4DI9Z48NYx78Y=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "tapah",
+    "first_name": "Abel",
+    "last_name": "Tapah Yakum",
+    "email": "info@talindigital.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-05T12:12:15.782Z",
+    "role": "TENANT",
+    "phone_number": "654360088",
+    "is_phone_verified": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "landlords.landlord",
+  "pk": 1,
+  "fields": {
+    "user": 2,
+    "business_name": "Blue Estate Water Services",
+    "contact_phone": "+233240000000",
+    "contact_email": "landlord@example.com",
+    "address": "Accra, Ghana",
+    "status": "ACTIVE",
+    "created_at": "2026-06-02T13:25:54.156Z",
+    "updated_at": "2026-06-02T13:25:54.156Z"
+  }
+},
+{
+  "model": "landlords.landlord",
+  "pk": 2,
+  "fields": {
+    "user": 6,
+    "business_name": "string",
+    "contact_phone": "string",
+    "contact_email": "user@example.com",
+    "address": "string",
+    "status": "ACTIVE",
+    "created_at": "2026-06-03T17:16:00.267Z",
+    "updated_at": "2026-06-03T17:16:00.267Z"
+  }
+},
+{
+  "model": "billing.billingcategory",
+  "pk": 1,
+  "fields": {
+    "name": "Residential Basic",
+    "description": "Basic residential water tariff",
+    "water_tariff_per_unit": "5.00",
+    "fixed_charge": "20.00",
+    "service_fee": "10.00",
+    "vat_percentage": "15.00",
+    "penalty_default_percentage": "5.00",
+    "is_active": true,
+    "created_at": "2026-06-02T13:24:17.624Z"
+  }
+},
+{
+  "model": "billing.landlordbillingcategory",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "category": 1,
+    "is_active": true,
+    "created_at": "2026-06-02T13:28:17.936Z"
+  }
+},
+{
+  "model": "billing.billingperiod",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "name": "January 2026",
+    "start_date": "2026-01-01",
+    "end_date": "2026-01-31",
+    "due_date": "2026-02-07",
+    "status": "PROCESSED",
+    "opened_at": "2026-06-02T17:42:25.808Z",
+    "closed_at": "2026-06-02T17:48:40.293Z",
+    "processed_at": "2026-06-02T18:03:04.208Z",
+    "created_at": "2026-06-02T17:41:11.909Z"
+  }
+},
+{
+  "model": "billing.bill",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "tenant": 1,
+    "billing_period": 1,
+    "meter": 1,
+    "reading": 1,
+    "consumption": "120.00",
+    "water_charge": "600.00",
+    "fixed_charge": "20.00",
+    "service_fee": "10.00",
+    "vat_amount": "94.50",
+    "penalty_amount": "2071.23",
+    "total_amount": "2795.73",
+    "amount_paid": "300.00",
+    "balance": "2495.73",
+    "due_date": "2026-02-07",
+    "status": "OVERDUE",
+    "generated_at": "2026-06-02T18:03:04.200Z",
+    "updated_at": "2026-06-05T11:07:33.706Z"
+  }
+},
+{
+  "model": "billing.penaltyrule",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "name": "Fixed Late Payment Penalty",
+    "penalty_type": "FIXED",
+    "fixed_amount": "50.00",
+    "percentage": "0.00",
+    "grace_days": 3,
+    "is_recurring": false,
+    "recurrence_days": 30,
+    "is_active": true,
+    "created_at": "2026-06-03T08:13:04.169Z",
+    "updated_at": "2026-06-03T08:13:04.169Z"
+  }
+},
+{
+  "model": "billing.penaltyrule",
+  "pk": 2,
+  "fields": {
+    "landlord": 1,
+    "name": "5 Percent Late Payment Penalty",
+    "penalty_type": "PERCENTAGE",
+    "fixed_amount": "0.00",
+    "percentage": "5.00",
+    "grace_days": 5,
+    "is_recurring": false,
+    "recurrence_days": 0,
+    "is_active": true,
+    "created_at": "2026-06-03T08:13:54.313Z",
+    "updated_at": "2026-06-04T12:29:31.551Z"
+  }
+},
+{
+  "model": "billing.penaltyrule",
+  "pk": 3,
+  "fields": {
+    "landlord": 1,
+    "name": "fixed penalty payment",
+    "penalty_type": "FIXED",
+    "fixed_amount": "2000.00",
+    "percentage": "0.00",
+    "grace_days": 1,
+    "is_recurring": false,
+    "recurrence_days": 0,
+    "is_active": true,
+    "created_at": "2026-06-04T12:30:11.010Z",
+    "updated_at": "2026-06-04T12:30:11.010Z"
+  }
+},
+{
+  "model": "billing.penalty",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "bill": 1,
+    "rule": 2,
+    "amount": "21.23",
+    "description": "Penalty applied using rule: 5 Percent Late Payment Penalty",
+    "applied_at": "2026-06-03T08:14:52.271Z"
+  }
+},
+{
+  "model": "billing.penalty",
+  "pk": 2,
+  "fields": {
+    "landlord": 1,
+    "bill": 1,
+    "rule": 1,
+    "amount": "50.00",
+    "description": "Penalty applied using rule: Fixed Late Payment Penalty",
+    "applied_at": "2026-06-03T08:14:52.285Z"
+  }
+},
+{
+  "model": "billing.penalty",
+  "pk": 3,
+  "fields": {
+    "landlord": 1,
+    "bill": 1,
+    "rule": 3,
+    "amount": "2000.00",
+    "description": "Penalty applied using rule: fixed penalty payment",
+    "applied_at": "2026-06-05T11:07:33.705Z"
+  }
+},
+{
+  "model": "billing.invoice",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "tenant": 1,
+    "bill": 1,
+    "invoice_number": "INV-2026-000001",
+    "issue_date": "2026-06-03",
+    "due_date": "2026-02-07",
+    "status": "ISSUED",
+    "notes": "January 2026 water bill invoice",
+    "created_at": "2026-06-03T09:23:10.502Z",
+    "updated_at": "2026-06-03T09:23:10.504Z"
+  }
+},
+{
+  "model": "tenants.tenant",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "user": 3,
+    "category": 1,
+    "full_name": "Mary Tenant",
+    "phone_number": "+233250000000",
+    "email": "tenant@example.com",
+    "status": "ACTIVE",
+    "created_at": "2026-06-02T13:34:06.670Z",
+    "updated_at": "2026-06-02T13:34:06.670Z"
+  }
+},
+{
+  "model": "tenants.tenant",
+  "pk": 2,
+  "fields": {
+    "landlord": 1,
+    "user": 5,
+    "category": 1,
+    "full_name": "Second Tenant",
+    "phone_number": "+233270000000",
+    "email": "tenant2@example.com",
+    "status": "ACTIVE",
+    "created_at": "2026-06-03T12:31:17.326Z",
+    "updated_at": "2026-06-03T12:31:17.326Z"
+  }
+},
+{
+  "model": "tenants.tenant",
+  "pk": 3,
+  "fields": {
+    "landlord": 1,
+    "user": 8,
+    "category": 1,
+    "full_name": "Abel Tapah Yakum",
+    "phone_number": "654360088",
+    "email": "info@talindigital.com",
+    "status": "ACTIVE",
+    "created_at": "2026-06-05T12:12:16.722Z",
+    "updated_at": "2026-06-05T12:12:16.722Z"
+  }
+},
+{
+  "model": "properties.property",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "name": "Blue Estate",
+    "address": "Yaounde, Cameroon",
+    "latitude": "5.603717",
+    "longitude": "-0.186964",
+    "created_at": "2026-06-02T14:35:30.337Z"
+  }
+},
+{
+  "model": "properties.property",
+  "pk": 2,
+  "fields": {
+    "landlord": 1,
+    "name": "Elissam",
+    "address": "Douala",
+    "latitude": "1.580000",
+    "longitude": "0.000000",
+    "created_at": "2026-06-05T09:52:58.651Z"
+  }
+},
+{
+  "model": "properties.building",
+  "pk": 1,
+  "fields": {
+    "property": 1,
+    "name": "Block A",
+    "created_at": "2026-06-02T14:36:28.978Z"
+  }
+},
+{
+  "model": "properties.building",
+  "pk": 2,
+  "fields": {
+    "property": 2,
+    "name": "Elissam Hotel",
+    "created_at": "2026-06-05T11:12:29.417Z"
+  }
+},
+{
+  "model": "properties.zone",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "name": "North Zone",
+    "description": "Northern section of Blue Estate",
+    "created_at": "2026-06-02T14:37:18.334Z"
+  }
+},
+{
+  "model": "properties.unit",
+  "pk": 1,
+  "fields": {
+    "building": 1,
+    "tenant": 1,
+    "unit_number": "A-101",
+    "created_at": "2026-06-02T14:38:09.266Z"
+  }
+},
+{
+  "model": "properties.unit",
+  "pk": 2,
+  "fields": {
+    "building": 2,
+    "tenant": null,
+    "unit_number": "Apart 101",
+    "created_at": "2026-06-05T11:13:24.971Z"
+  }
+},
+{
+  "model": "properties.unit",
+  "pk": 3,
+  "fields": {
+    "building": 1,
+    "tenant": 3,
+    "unit_number": "A101",
+    "created_at": "2026-06-05T16:32:15.808Z"
+  }
+},
+{
+  "model": "meters.meter",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "meter_number": "MTR-0001",
+    "meter_type": "POSTPAID",
+    "status": "ASSIGNED",
+    "property": 1,
+    "zone": 1,
+    "unit": 1,
+    "tenant": 1,
+    "installation_date": "2026-01-01",
+    "last_reading": "120.00",
+    "latitude": "5.603717",
+    "longitude": "-0.186964",
+    "created_at": "2026-06-02T14:39:07.412Z",
+    "updated_at": "2026-06-02T17:45:10.111Z"
+  }
+},
+{
+  "model": "meters.meter",
+  "pk": 2,
+  "fields": {
+    "landlord": 1,
+    "meter_number": "25693584",
+    "meter_type": "POSTPAID",
+    "status": "AVAILABLE",
+    "property": 1,
+    "zone": null,
+    "unit": 3,
+    "tenant": null,
+    "installation_date": "2026-06-10",
+    "last_reading": "2563.00",
+    "latitude": null,
+    "longitude": null,
+    "created_at": "2026-06-09T09:28:02.901Z",
+    "updated_at": "2026-06-09T09:55:53.732Z"
+  }
+},
+{
+  "model": "meters.meterreaderprofile",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "user": 4,
+    "full_name": "Peter Reader",
+    "phone_number": "+233260000000",
+    "email": "reader@example.com",
+    "status": "ACTIVE",
+    "created_at": "2026-06-02T14:39:54.506Z"
+  }
+},
+{
+  "model": "meters.meterreaderassignment",
+  "pk": 1,
+  "fields": {
+    "meter_reader": 1,
+    "meter": 1,
+    "assigned_by": 2,
+    "assigned_at": "2026-06-02T14:40:58.775Z"
+  }
+},
+{
+  "model": "meters.meterreading",
+  "pk": 1,
+  "fields": {
+    "billing_period": 1,
+    "meter": 1,
+    "tenant": 1,
+    "submitted_by": 4,
+    "previous_reading": "0.00",
+    "current_reading": "120.00",
+    "consumption": "120.00",
+    "photo": "",
+    "anomaly_note": "",
+    "is_flagged": false,
+    "submitted_at": "2026-06-02T17:45:10.105Z"
+  }
+},
+{
+  "model": "wallets.tenantwallet",
+  "pk": 1,
+  "fields": {
+    "tenant": 1,
+    "balance": "700.00",
+    "created_at": "2026-06-02T13:34:06.671Z",
+    "updated_at": "2026-06-03T09:39:50.791Z"
+  }
+},
+{
+  "model": "wallets.tenantwallet",
+  "pk": 2,
+  "fields": {
+    "tenant": 2,
+    "balance": "0.00",
+    "created_at": "2026-06-03T12:31:17.327Z",
+    "updated_at": "2026-06-03T12:31:17.327Z"
+  }
+},
+{
+  "model": "wallets.tenantwallet",
+  "pk": 3,
+  "fields": {
+    "tenant": 3,
+    "balance": "0.00",
+    "created_at": "2026-06-05T12:12:16.722Z",
+    "updated_at": "2026-06-05T12:12:16.722Z"
+  }
+},
+{
+  "model": "wallets.wallettransaction",
+  "pk": 1,
+  "fields": {
+    "wallet": 1,
+    "transaction_type": "CREDIT",
+    "amount": "500.00",
+    "description": "Manual cash wallet top-up",
+    "reference": "CASH-001",
+    "created_at": "2026-06-02T18:12:43.887Z"
+  }
+},
+{
+  "model": "wallets.wallettransaction",
+  "pk": 2,
+  "fields": {
+    "wallet": 1,
+    "transaction_type": "BILL_DEDUCTION",
+    "amount": "200.00",
+    "description": "Partial wallet payment",
+    "reference": "WALLET-PAY-001",
+    "created_at": "2026-06-02T18:15:14.492Z"
+  }
+},
+{
+  "model": "wallets.wallettransaction",
+  "pk": 3,
+  "fields": {
+    "wallet": 1,
+    "transaction_type": "BILL_DEDUCTION",
+    "amount": "100.00",
+    "description": "Tenant self-payment",
+    "reference": "TENANT-WALLET-PAY-001",
+    "created_at": "2026-06-02T18:17:41.196Z"
+  }
+},
+{
+  "model": "wallets.wallettransaction",
+  "pk": 4,
+  "fields": {
+    "wallet": 1,
+    "transaction_type": "CREDIT",
+    "amount": "500.00",
+    "description": "Manual cash wallet top-up",
+    "reference": "CASH-001",
+    "created_at": "2026-06-03T09:39:50.799Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "tenant": 1,
+    "bill": null,
+    "wallet_transaction": 1,
+    "payment_type": "WALLET_TOPUP",
+    "payment_method": "CASH",
+    "status": "COMPLETED",
+    "amount": "500.00",
+    "reference": "CASH-001",
+    "notes": "Manual cash wallet top-up",
+    "recorded_by": 2,
+    "created_at": "2026-06-02T18:12:43.888Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 2,
+  "fields": {
+    "landlord": 1,
+    "tenant": 1,
+    "bill": 1,
+    "wallet_transaction": 2,
+    "payment_type": "BILL_PAYMENT",
+    "payment_method": "WALLET",
+    "status": "COMPLETED",
+    "amount": "200.00",
+    "reference": "WALLET-PAY-001",
+    "notes": "Partial wallet payment",
+    "recorded_by": 2,
+    "created_at": "2026-06-02T18:15:14.495Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 3,
+  "fields": {
+    "landlord": 1,
+    "tenant": 1,
+    "bill": 1,
+    "wallet_transaction": 3,
+    "payment_type": "BILL_PAYMENT",
+    "payment_method": "WALLET",
+    "status": "COMPLETED",
+    "amount": "100.00",
+    "reference": "TENANT-WALLET-PAY-001",
+    "notes": "Tenant self-payment",
+    "recorded_by": 3,
+    "created_at": "2026-06-02T18:17:41.199Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 4,
+  "fields": {
+    "landlord": 1,
+    "tenant": 1,
+    "bill": null,
+    "wallet_transaction": 4,
+    "payment_type": "WALLET_TOPUP",
+    "payment_method": "CASH",
+    "status": "COMPLETED",
+    "amount": "500.00",
+    "reference": "CASH-001",
+    "notes": "Manual cash wallet top-up",
+    "recorded_by": 2,
+    "created_at": "2026-06-03T09:39:50.811Z"
+  }
+},
+{
+  "model": "payments.receipt",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "tenant": 1,
+    "payment": 1,
+    "bill": null,
+    "receipt_number": "RCT-2026-000001",
+    "amount": "500.00",
+    "status": "ISSUED",
+    "notes": "Receipt issued for wallet top-up",
+    "issued_at": "2026-06-03T09:41:55.469Z"
+  }
+},
+{
+  "model": "notifications.notificationtemplate",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "name": "Bill Generated In App",
+    "notification_type": "BILL_GENERATED",
+    "channel": "IN_APP",
+    "subject": "New bill for {billing_period}",
+    "body": "Dear {tenant_name}, your water bill is {total_amount}. Balance due: {balance}.",
+    "is_active": true,
+    "created_at": "2026-06-03T10:02:56.468Z",
+    "updated_at": "2026-06-03T10:02:56.468Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 1,
+  "fields": {
+    "landlord": 1,
+    "tenant": 1,
+    "user": 3,
+    "notification_type": "GENERAL",
+    "channel": "IN_APP",
+    "subject": "Service notice",
+    "message": "Water supply maintenance is scheduled for tomorrow.",
+    "status": "SENT",
+    "bill": null,
+    "payment": null,
+    "penalty": null,
+    "invoice": null,
+    "receipt": null,
+    "recipient_phone": "+233250000000",
+    "recipient_email": "tenant@example.com",
+    "metadata": {},
+    "sent_at": "2026-06-03T10:06:04.648Z",
+    "error_message": null,
+    "is_read": true,
+    "read_at": "2026-06-03T10:09:21.345Z",
+    "created_at": "2026-06-03T10:04:18.211Z"
+  }
+},
+{
+  "model": "notifications.notificationlog",
+  "pk": 1,
+  "fields": {
+    "notification": 1,
+    "status": "PENDING",
+    "message": "Notification created.",
+    "created_at": "2026-06-03T10:04:18.214Z"
+  }
+},
+{
+  "model": "notifications.notificationlog",
+  "pk": 2,
+  "fields": {
+    "notification": 1,
+    "status": "SENT",
+    "message": "Notification marked as sent via IN_APP.",
+    "created_at": "2026-06-03T10:06:04.654Z"
+  }
+},
+{
+  "model": "audit.auditlog",
+  "pk": 1,
+  "fields": {
+    "user": 2,
+    "landlord": 1,
+    "action": "CREATE",
+    "description": "Created tenant: Second Tenant",
+    "app_label": "tenants",
+    "model_name": "tenant",
+    "object_id": "2",
+    "object_repr": "Second Tenant",
+    "ip_address": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "request_method": "POST",
+    "request_path": "/api/tenants/",
+    "metadata": {
+      "tenant_id": 2,
+      "tenant_name": "Second Tenant",
+      "phone_number": "+233270000000"
+    },
+    "created_at": "2026-06-03T12:31:17.332Z"
+  }
+},
+{
+  "model": "audit.auditlog",
+  "pk": 2,
+  "fields": {
+    "user": 1,
+    "landlord": 2,
+    "action": "CREATE",
+    "description": "Created landlord: string",
+    "app_label": "landlords",
+    "model_name": "landlord",
+    "object_id": "2",
+    "object_repr": "string",
+    "ip_address": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0",
+    "request_method": "POST",
+    "request_path": "/api/landlords/",
+    "metadata": {
+      "landlord_id": 2,
+      "business_name": "string",
+      "request_id": "429c715e-5372-473d-bf93-19ca7b1ca533"
+    },
+    "created_at": "2026-06-03T17:16:00.277Z"
+  }
+},
+{
+  "model": "audit.auditlog",
+  "pk": 3,
+  "fields": {
+    "user": 2,
+    "landlord": 1,
+    "action": "APPLY_PENALTIES",
+    "description": "Applied overdue penalties.",
+    "app_label": null,
+    "model_name": null,
+    "object_id": null,
+    "object_repr": null,
+    "ip_address": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0",
+    "request_method": "POST",
+    "request_path": "/api/penalties/apply-overdue/",
+    "metadata": {
+      "created_count": 0,
+      "skipped_count": 2,
+      "request_id": "0e55fe07-8d6f-4c2d-b374-53b3e08093bc"
+    },
+    "created_at": "2026-06-04T12:12:51.547Z"
+  }
+},
+{
+  "model": "audit.auditlog",
+  "pk": 4,
+  "fields": {
+    "user": 2,
+    "landlord": 1,
+    "action": "APPLY_PENALTIES",
+    "description": "Applied overdue penalties.",
+    "app_label": null,
+    "model_name": null,
+    "object_id": null,
+    "object_repr": null,
+    "ip_address": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0",
+    "request_method": "POST",
+    "request_path": "/api/penalties/apply-overdue/",
+    "metadata": {
+      "created_count": 1,
+      "skipped_count": 2,
+      "request_id": "8aab3315-8fb5-4c30-92a7-c68a04ea6cc2"
+    },
+    "created_at": "2026-06-05T11:07:33.714Z"
+  }
+},
+{
+  "model": "audit.auditlog",
+  "pk": 5,
+  "fields": {
+    "user": 2,
+    "landlord": 1,
+    "action": "APPLY_PENALTIES",
+    "description": "Applied overdue penalties.",
+    "app_label": null,
+    "model_name": null,
+    "object_id": null,
+    "object_repr": null,
+    "ip_address": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0",
+    "request_method": "POST",
+    "request_path": "/api/penalties/apply-overdue/",
+    "metadata": {
+      "created_count": 0,
+      "skipped_count": 3,
+      "request_id": "bfd6f11b-1a29-4185-8f87-27145f8dda67"
+    },
+    "created_at": "2026-06-05T11:07:47.247Z"
+  }
+},
+{
+  "model": "audit.auditlog",
+  "pk": 6,
+  "fields": {
+    "user": 2,
+    "landlord": 1,
+    "action": "CREATE",
+    "description": "Created tenant: Abel Tapah Yakum",
+    "app_label": "tenants",
+    "model_name": "tenant",
+    "object_id": "3",
+    "object_repr": "Abel Tapah Yakum",
+    "ip_address": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0",
+    "request_method": "POST",
+    "request_path": "/api/tenants/",
+    "metadata": {
+      "tenant_id": 3,
+      "tenant_name": "Abel Tapah Yakum",
+      "phone_number": "654360088",
+      "request_id": "cb284ac1-6f9d-48e4-b2b4-20d7f3667796"
+    },
+    "created_at": "2026-06-05T12:12:16.728Z"
+  }
+},
+{
+  "model": "audit.auditlog",
+  "pk": 7,
+  "fields": {
+    "user": 6,
+    "landlord": 2,
+    "action": "APPLY_PENALTIES",
+    "description": "Applied overdue penalties.",
+    "app_label": null,
+    "model_name": null,
+    "object_id": null,
+    "object_repr": null,
+    "ip_address": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0",
+    "request_method": "POST",
+    "request_path": "/api/penalties/apply-overdue/",
+    "metadata": {
+      "created_count": 0,
+      "skipped_count": 0,
+      "request_id": "d3acadbd-bcdc-4adc-b9ab-4294378dcf9a"
+    },
+    "created_at": "2026-06-09T10:21:36.729Z"
+  }
+}
+]

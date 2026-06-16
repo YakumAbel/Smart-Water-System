@@ -1,0 +1,1028 @@
+Great. Now we’ll build the Meter Reader section.
+
+# Milestone 2K — Meter Reader Pages
+
+We will add:
+
+```text
+/dashboard/meter-reader/assigned-meters
+/dashboard/meter-reader/submit-reading
+/dashboard/meter-reader/readings
+```
+
+Using existing backend APIs:
+
+```text
+GET  /api/meter-readers/
+GET  /api/meter-reader-assignments/
+GET  /api/billing-periods/
+GET  /api/meter-readings/
+POST /api/meter-readings/
+```
+
+Important note: your OpenAPI docs do **not** show:
+
+```text
+/api/meter-readers/me/
+```
+
+So we will identify the current meter reader profile by matching:
+
+```ts
+profile.user.id === loggedInUser.id
+```
+
+---
+
+# 1. Update `src/types/resources.ts`
+
+Open:
+
+```text
+src\types\resources.ts
+```
+
+Add these interfaces at the bottom:
+
+```ts
+export interface MeterReaderProfile {
+  id: number;
+  user: AuthUser;
+  landlord: number;
+  landlord_name: string;
+  full_name: string;
+  phone_number: string;
+  email: string | null;
+  status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
+  created_at: string;
+}
+
+export interface MeterReaderAssignment {
+  id: number;
+  meter_reader: number;
+  meter_reader_name: string;
+  meter: number;
+  meter_number: string;
+  assigned_by: number | null;
+  assigned_at: string;
+}
+
+export interface BillingPeriod {
+  id: number;
+  landlord: number;
+  landlord_name: string;
+  name: string;
+  start_date: string;
+  end_date: string;
+  due_date: string;
+  status: "DRAFT" | "OPEN" | "CLOSED" | "PROCESSED";
+  opened_at: string | null;
+  closed_at: string | null;
+  processed_at: string | null;
+  created_at: string;
+}
+```
+
+Because `resources.ts` already imports:
+
+```ts
+import type { AuthUser } from "./auth";
+```
+
+the `MeterReaderProfile` type will work.
+
+---
+
+# 2. Update `src/lib/resources.ts`
+
+Open:
+
+```text
+src\lib\resources.ts
+```
+
+Update your import from resources.
+
+Find this import:
+
+```ts
+import type {
+  Bill,
+  Invoice,
+  Landlord,
+  Meter,
+  MeterReading,
+  Notification,
+  Payment,
+  Property,
+  Receipt,
+  Tenant,
+  TenantWallet,
+  WalletTransaction,
+} from "@/types/resources";
+```
+
+Replace it with:
+
+```ts
+import type {
+  Bill,
+  BillingPeriod,
+  Invoice,
+  Landlord,
+  Meter,
+  MeterReaderAssignment,
+  MeterReaderProfile,
+  MeterReading,
+  Notification,
+  Payment,
+  Property,
+  Receipt,
+  Tenant,
+  TenantWallet,
+  WalletTransaction,
+} from "@/types/resources";
+```
+
+Then add these functions at the bottom:
+
+```ts
+export async function getMeterReaderProfiles(params?: {
+  landlord?: number;
+  status?: string;
+  page?: number;
+  page_size?: number;
+  search?: string;
+}) {
+  const response = await api.get<PaginatedResponse<MeterReaderProfile>>(
+    "/meter-readers/",
+    {
+      params,
+    }
+  );
+
+  return response.data;
+}
+
+export async function getMeterReaderAssignments(params?: {
+  meter_reader?: number;
+  meter?: number;
+  assigned_by?: number;
+  page?: number;
+  page_size?: number;
+  search?: string;
+}) {
+  const response = await api.get<PaginatedResponse<MeterReaderAssignment>>(
+    "/meter-reader-assignments/",
+    {
+      params,
+    }
+  );
+
+  return response.data;
+}
+
+export async function getBillingPeriods(params?: {
+  landlord?: number;
+  status?: string;
+  page?: number;
+  page_size?: number;
+  search?: string;
+}) {
+  const response = await api.get<PaginatedResponse<BillingPeriod>>(
+    "/billing-periods/",
+    {
+      params,
+    }
+  );
+
+  return response.data;
+}
+
+export async function createMeterReading(data: {
+  billing_period: number;
+  meter: number;
+  current_reading: string;
+  anomaly_note?: string | null;
+}) {
+  const response = await api.post<MeterReading>("/meter-readings/", data);
+  return response.data;
+}
+```
+
+---
+
+# 3. Create helper function for current meter reader profile
+
+Create:
+
+```text
+src\lib\meterReader.ts
+```
+
+Add:
+
+```ts
+import { getMeterReaderProfiles } from "@/lib/resources";
+import type { AuthUser } from "@/types/auth";
+import type { MeterReaderProfile } from "@/types/resources";
+
+export async function getCurrentMeterReaderProfile(
+  user: AuthUser | null
+): Promise<MeterReaderProfile | null> {
+  if (!user) return null;
+
+  const profiles = await getMeterReaderProfiles({
+    page_size: 100,
+  });
+
+  const matchingProfile =
+    profiles.results.find((profile) => profile.user.id === user.id) || null;
+
+  return matchingProfile;
+}
+```
+
+---
+
+# 4. Create Assigned Meters page
+
+Create folder:
+
+```text
+src\app\dashboard\meter-reader\assigned-meters
+```
+
+Create file:
+
+```text
+src\app\dashboard\meter-reader\assigned-meters\page.tsx
+```
+
+Add:
+
+```tsx
+"use client";
+
+import { useEffect, useState } from "react";
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { EmptyState } from "@/components/dashboard/EmptyState";
+import { Pagination } from "@/components/dashboard/Pagination";
+import { ResourceToolbar } from "@/components/dashboard/ResourceToolbar";
+import { getCurrentMeterReaderProfile } from "@/lib/meterReader";
+import { getMeterReaderAssignments } from "@/lib/resources";
+import { useAuthStore } from "@/store/authStore";
+import type {
+  MeterReaderAssignment,
+  MeterReaderProfile,
+} from "@/types/resources";
+
+const PAGE_SIZE = 10;
+
+export default function MeterReaderAssignedMetersPage() {
+  const { user } = useAuthStore();
+
+  const [profile, setProfile] = useState<MeterReaderProfile | null>(null);
+  const [assignments, setAssignments] = useState<MeterReaderAssignment[]>([]);
+  const [count, setCount] = useState(0);
+
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  async function loadAssignments() {
+    try {
+      setIsLoading(true);
+      setError("");
+
+      let currentProfile = profile;
+
+      if (!currentProfile) {
+        currentProfile = await getCurrentMeterReaderProfile(user);
+        setProfile(currentProfile);
+      }
+
+      if (!currentProfile) {
+        setAssignments([]);
+        setCount(0);
+        setError("Meter reader profile was not found for this user.");
+        return;
+      }
+
+      const data = await getMeterReaderAssignments({
+        meter_reader: currentProfile.id,
+        page,
+        page_size: PAGE_SIZE,
+        search: search || undefined,
+      });
+
+      setAssignments(data.results);
+      setCount(data.count);
+    } catch {
+      setError("Failed to load assigned meters.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadAssignments();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, search, user?.id]);
+
+  function handleSearchChange(value: string) {
+    setPage(1);
+    setSearch(value);
+  }
+
+  return (
+    <ProtectedRoute allowedRoles={["METER_READER"]}>
+      <DashboardShell
+        title="Assigned Meters"
+        subtitle={
+          profile
+            ? `Assigned meters for ${profile.full_name}`
+            : "Meters assigned to you"
+        }
+      >
+        {error && (
+          <div className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+
+        <div className="mb-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 className="text-lg font-semibold text-slate-900">
+            Meter Assignments
+          </h3>
+          <p className="text-sm text-slate-500">
+            Total assigned meters: {count}
+          </p>
+        </div>
+
+        <ResourceToolbar
+          searchValue={search}
+          searchPlaceholder="Search assigned meters..."
+          onSearchChange={handleSearchChange}
+          onRefresh={loadAssignments}
+        />
+
+        {isLoading ? (
+          <p className="text-sm text-slate-500">Loading assigned meters...</p>
+        ) : assignments.length === 0 ? (
+          <EmptyState
+            title="No assigned meters found"
+            description="Assigned meters will appear here."
+          />
+        ) : (
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-slate-500">
+                  <tr>
+                    <th className="px-4 py-3">Meter Number</th>
+                    <th className="px-4 py-3">Meter ID</th>
+                    <th className="px-4 py-3">Assigned At</th>
+                    <th className="px-4 py-3">Assigned By</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {assignments.map((assignment) => (
+                    <tr
+                      key={assignment.id}
+                      className="border-t border-slate-200"
+                    >
+                      <td className="px-4 py-3 font-medium text-slate-900">
+                        {assignment.meter_number}
+                      </td>
+                      <td className="px-4 py-3">{assignment.meter}</td>
+                      <td className="px-4 py-3">
+                        {new Date(assignment.assigned_at).toLocaleDateString()}
+                      </td>
+                      <td className="px-4 py-3">
+                        {assignment.assigned_by || "-"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <Pagination
+              count={count}
+              page={page}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+            />
+          </div>
+        )}
+      </DashboardShell>
+    </ProtectedRoute>
+  );
+}
+```
+
+---
+
+# 5. Create Meter Reader Reading History page
+
+Create folder:
+
+```text
+src\app\dashboard\meter-reader\readings
+```
+
+Create file:
+
+```text
+src\app\dashboard\meter-reader\readings\page.tsx
+```
+
+Add:
+
+```tsx
+"use client";
+
+import { useEffect, useState } from "react";
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { EmptyState } from "@/components/dashboard/EmptyState";
+import { Pagination } from "@/components/dashboard/Pagination";
+import { ResourceToolbar } from "@/components/dashboard/ResourceToolbar";
+import { getMeterReadings } from "@/lib/resources";
+import { useAuthStore } from "@/store/authStore";
+import type { MeterReading } from "@/types/resources";
+
+const PAGE_SIZE = 10;
+
+const flaggedOptions = [
+  { label: "Flagged", value: "true" },
+  { label: "Not Flagged", value: "false" },
+];
+
+export default function MeterReaderReadingsPage() {
+  const { user } = useAuthStore();
+
+  const [readings, setReadings] = useState<MeterReading[]>([]);
+  const [count, setCount] = useState(0);
+
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [flagged, setFlagged] = useState("");
+
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  async function loadReadings() {
+    try {
+      setIsLoading(true);
+      setError("");
+
+      if (!user) {
+        setReadings([]);
+        setCount(0);
+        return;
+      }
+
+      const data = await getMeterReadings({
+        submitted_by: user.id,
+        page,
+        page_size: PAGE_SIZE,
+        search: search || undefined,
+        is_flagged:
+          flagged === ""
+            ? undefined
+            : flagged === "true"
+            ? true
+            : false,
+      });
+
+      setReadings(data.results);
+      setCount(data.count);
+    } catch {
+      setError("Failed to load reading history.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadReadings();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, search, flagged, user?.id]);
+
+  function handleSearchChange(value: string) {
+    setPage(1);
+    setSearch(value);
+  }
+
+  function handleFlaggedChange(value: string) {
+    setPage(1);
+    setFlagged(value);
+  }
+
+  return (
+    <ProtectedRoute allowedRoles={["METER_READER"]}>
+      <DashboardShell
+        title="Reading History"
+        subtitle="Meter readings submitted by you"
+      >
+        {error && (
+          <div className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+
+        <div className="mb-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 className="text-lg font-semibold text-slate-900">
+            Submitted Readings
+          </h3>
+          <p className="text-sm text-slate-500">Total readings: {count}</p>
+        </div>
+
+        <ResourceToolbar
+          searchValue={search}
+          statusValue={flagged}
+          statusOptions={flaggedOptions}
+          searchPlaceholder="Search readings..."
+          onSearchChange={handleSearchChange}
+          onStatusChange={handleFlaggedChange}
+          onRefresh={loadReadings}
+        />
+
+        {isLoading ? (
+          <p className="text-sm text-slate-500">Loading readings...</p>
+        ) : readings.length === 0 ? (
+          <EmptyState
+            title="No readings found"
+            description="Submitted readings will appear here."
+          />
+        ) : (
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-slate-500">
+                  <tr>
+                    <th className="px-4 py-3">Period</th>
+                    <th className="px-4 py-3">Meter</th>
+                    <th className="px-4 py-3">Tenant</th>
+                    <th className="px-4 py-3">Previous</th>
+                    <th className="px-4 py-3">Current</th>
+                    <th className="px-4 py-3">Consumption</th>
+                    <th className="px-4 py-3">Flagged</th>
+                    <th className="px-4 py-3">Submitted</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {readings.map((reading) => (
+                    <tr key={reading.id} className="border-t border-slate-200">
+                      <td className="px-4 py-3">
+                        {reading.billing_period_name}
+                      </td>
+                      <td className="px-4 py-3 font-medium text-slate-900">
+                        {reading.meter_number}
+                      </td>
+                      <td className="px-4 py-3">{reading.tenant_name}</td>
+                      <td className="px-4 py-3">{reading.previous_reading}</td>
+                      <td className="px-4 py-3">{reading.current_reading}</td>
+                      <td className="px-4 py-3">{reading.consumption} m³</td>
+                      <td className="px-4 py-3">
+                        {reading.is_flagged ? "Yes" : "No"}
+                      </td>
+                      <td className="px-4 py-3">
+                        {new Date(reading.submitted_at).toLocaleDateString()}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <Pagination
+              count={count}
+              page={page}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+            />
+          </div>
+        )}
+      </DashboardShell>
+    </ProtectedRoute>
+  );
+}
+```
+
+---
+
+# 6. Create Submit Reading page
+
+Create folder:
+
+```text
+src\app\dashboard\meter-reader\submit-reading
+```
+
+Create file:
+
+```text
+src\app\dashboard\meter-reader\submit-reading\page.tsx
+```
+
+Add:
+
+```tsx
+"use client";
+
+import { FormEvent, useEffect, useState } from "react";
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { getCurrentMeterReaderProfile } from "@/lib/meterReader";
+import {
+  createMeterReading,
+  getBillingPeriods,
+  getMeterReaderAssignments,
+} from "@/lib/resources";
+import { useAuthStore } from "@/store/authStore";
+import type {
+  BillingPeriod,
+  MeterReaderAssignment,
+  MeterReaderProfile,
+} from "@/types/resources";
+
+export default function MeterReaderSubmitReadingPage() {
+  const { user } = useAuthStore();
+
+  const [profile, setProfile] = useState<MeterReaderProfile | null>(null);
+  const [assignments, setAssignments] = useState<MeterReaderAssignment[]>([]);
+  const [billingPeriods, setBillingPeriods] = useState<BillingPeriod[]>([]);
+
+  const [meterId, setMeterId] = useState("");
+  const [billingPeriodId, setBillingPeriodId] = useState("");
+  const [currentReading, setCurrentReading] = useState("");
+  const [anomalyNote, setAnomalyNote] = useState("");
+
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
+
+  async function loadFormData() {
+    try {
+      setIsLoading(true);
+      setError("");
+
+      const currentProfile = await getCurrentMeterReaderProfile(user);
+      setProfile(currentProfile);
+
+      if (!currentProfile) {
+        setError("Meter reader profile was not found for this user.");
+        return;
+      }
+
+      const [assignmentData, periodData] = await Promise.all([
+        getMeterReaderAssignments({
+          meter_reader: currentProfile.id,
+          page_size: 100,
+        }),
+        getBillingPeriods({
+          status: "OPEN",
+          page_size: 100,
+        }),
+      ]);
+
+      setAssignments(assignmentData.results);
+      setBillingPeriods(periodData.results);
+
+      if (assignmentData.results.length > 0) {
+        setMeterId(String(assignmentData.results[0].meter));
+      }
+
+      if (periodData.results.length > 0) {
+        setBillingPeriodId(String(periodData.results[0].id));
+      }
+    } catch {
+      setError("Failed to load meter reading form data.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadFormData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    try {
+      setIsSubmitting(true);
+      setError("");
+      setSuccess("");
+
+      if (!meterId || !billingPeriodId || !currentReading) {
+        setError("Please select a meter, billing period, and enter a reading.");
+        return;
+      }
+
+      await createMeterReading({
+        meter: Number(meterId),
+        billing_period: Number(billingPeriodId),
+        current_reading: currentReading,
+        anomaly_note: anomalyNote.trim() || null,
+      });
+
+      setSuccess("Meter reading submitted successfully.");
+      setCurrentReading("");
+      setAnomalyNote("");
+    } catch (error: any) {
+      const message =
+        error?.response?.data?.detail ||
+        error?.response?.data?.current_reading?.[0] ||
+        error?.response?.data?.meter?.[0] ||
+        error?.response?.data?.billing_period?.[0] ||
+        "Failed to submit meter reading.";
+
+      setError(message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  return (
+    <ProtectedRoute allowedRoles={["METER_READER"]}>
+      <DashboardShell
+        title="Submit Reading"
+        subtitle={
+          profile
+            ? `Submit meter reading as ${profile.full_name}`
+            : "Submit assigned meter reading"
+        }
+      >
+        {error && (
+          <div className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+
+        {success && (
+          <div className="mb-6 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+            {success}
+          </div>
+        )}
+
+        {isLoading ? (
+          <p className="text-sm text-slate-500">Loading form...</p>
+        ) : (
+          <div className="max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <label className="mb-1 block text-sm font-medium text-slate-700">
+                  Assigned Meter
+                </label>
+                <select
+                  value={meterId}
+                  onChange={(event) => setMeterId(event.target.value)}
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  required
+                >
+                  <option value="">Select meter</option>
+
+                  {assignments.map((assignment) => (
+                    <option key={assignment.id} value={assignment.meter}>
+                      {assignment.meter_number}
+                    </option>
+                  ))}
+                </select>
+
+                {assignments.length === 0 && (
+                  <p className="mt-1 text-xs text-red-500">
+                    No assigned meters found.
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label className="mb-1 block text-sm font-medium text-slate-700">
+                  Billing Period
+                </label>
+                <select
+                  value={billingPeriodId}
+                  onChange={(event) => setBillingPeriodId(event.target.value)}
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  required
+                >
+                  <option value="">Select billing period</option>
+
+                  {billingPeriods.map((period) => (
+                    <option key={period.id} value={period.id}>
+                      {period.name} ({period.status})
+                    </option>
+                  ))}
+                </select>
+
+                {billingPeriods.length === 0 && (
+                  <p className="mt-1 text-xs text-red-500">
+                    No open billing periods found.
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label className="mb-1 block text-sm font-medium text-slate-700">
+                  Current Reading
+                </label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={currentReading}
+                  onChange={(event) => setCurrentReading(event.target.value)}
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  placeholder="Enter current meter reading"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-sm font-medium text-slate-700">
+                  Anomaly Note
+                </label>
+                <textarea
+                  value={anomalyNote}
+                  onChange={(event) => setAnomalyNote(event.target.value)}
+                  className="min-h-24 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  placeholder="Optional note if reading looks unusual"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={
+                  isSubmitting ||
+                  assignments.length === 0 ||
+                  billingPeriods.length === 0
+                }
+                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isSubmitting ? "Submitting..." : "Submit Reading"}
+              </button>
+            </form>
+          </div>
+        )}
+      </DashboardShell>
+    </ProtectedRoute>
+  );
+}
+```
+
+---
+
+# 7. Enable Meter Reader Links
+
+Open:
+
+```text
+src\components\dashboard\DashboardShell.tsx
+```
+
+Find the Meter Reader section and remove:
+
+```ts
+disabled: true,
+```
+
+from these items:
+
+```ts
+{
+  label: "Assigned Meters",
+  href: "/dashboard/meter-reader/assigned-meters",
+  roles: ["METER_READER"],
+},
+{
+  label: "Submit Reading",
+  href: "/dashboard/meter-reader/submit-reading",
+  roles: ["METER_READER"],
+},
+{
+  label: "Reading History",
+  href: "/dashboard/meter-reader/readings",
+  roles: ["METER_READER"],
+},
+```
+
+---
+
+# 8. Run frontend
+
+```bat
+npm run dev
+```
+
+---
+
+# 9. Test as Meter Reader
+
+Login as meter reader.
+
+Test:
+
+```text
+/dashboard/meter-reader/assigned-meters
+/dashboard/meter-reader/submit-reading
+/dashboard/meter-reader/readings
+```
+
+Expected:
+
+## Assigned Meters
+
+Shows assigned meter list from:
+
+```text
+/api/meter-reader-assignments/?meter_reader={profile_id}
+```
+
+## Submit Reading
+
+Loads:
+
+```text
+/api/meter-reader-assignments/
+/api/billing-periods/?status=OPEN
+```
+
+Then posts to:
+
+```text
+/api/meter-readings/
+```
+
+## Reading History
+
+Shows readings submitted by current user:
+
+```text
+/api/meter-readings/?submitted_by={user_id}
+```
+
+---
+
+# If Submit Reading Shows “No open billing periods found”
+
+That means the backend currently has no billing period with:
+
+```text
+status = OPEN
+```
+
+You can either:
+
+1. Open a billing period from backend/admin, or
+2. Temporarily change the frontend call from:
+
+```ts
+getBillingPeriods({
+  status: "OPEN",
+  page_size: 100,
+})
+```
+
+to:
+
+```ts
+getBillingPeriods({
+  page_size: 100,
+})
+```
+
+But the correct production flow is to submit readings against an open billing period.
+
+---
+
+# Completed Now
+
+Meter reader now has working pages:
+
+```text
+/dashboard/meter-reader
+/dashboard/meter-reader/assigned-meters
+/dashboard/meter-reader/submit-reading
+/dashboard/meter-reader/readings
+```
+
+Next, we should add **detail pages** for records, starting with:
+
+```text
+/dashboard/tenant/bills/[id]
+/dashboard/tenant/invoices/[id]
+/dashboard/tenant/receipts/[id]
+```
+
+or we can start **Create/Edit forms for landlord/admin management**.
